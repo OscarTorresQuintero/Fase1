@@ -1,4 +1,4 @@
-## 🌿 1. Mapa de Secciones del Proyecto
+##  1. Mapa de Secciones del Proyecto
 **Autor:** Oscar Torres Quintero  
 **Programa:** Tecnólogo en Análisis y Desarrollo de Software — SENA  
 **Ficha:** 3293689  
@@ -19,7 +19,7 @@
 
 ---
 
-## 🎨 2. Inventario de Tokens
+##  2. Inventario de Tokens
 
 Los **tokens de diseño** son variables reutilizables que mantienen coherencia visual en el proyecto.  
 Estos definen los colores, tipografías, espaciados, sombras y radios que conforman la identidad visual de **Eco Huertas**.
@@ -99,7 +99,7 @@ A continuación, se detallan las principales utilidades aplicadas a cada secció
 
 ---
 
-## 🌗 4. Modo Oscuro (Dark Mode)
+## 4. Modo Oscuro (Dark Mode)
 
 TailwindCSS permite manejar fácilmente el modo oscuro con la propiedad `darkMode` en su configuración.  
 En **Eco Huertas**, se implementa con el modo `"class"`:
@@ -177,7 +177,7 @@ El uso de componentes con `@apply` en Tailwind simplifica la estructura del proy
 
 ---
 
-## 👁️ 6. Accesibilidad Visual
+##  6. Accesibilidad Visual
 
 La accesibilidad es un pilar del diseño de **Eco Huertas**, buscando inclusión y buena experiencia para todos los usuarios.
 
@@ -192,13 +192,14 @@ La accesibilidad es un pilar del diseño de **Eco Huertas**, buscando inclusión
 
 ---
 
-## 💡 7. Propuesta de Mejora Conceptual
+##  7. Propuesta de Mejora Conceptual
 
 1. **Centralizar tokens** de color, tipografía y espaciado en un archivo independiente para mantener escalabilidad.  
 2. Implementar un **modo alto contraste** adicional para usuarios con visión reducida.  
 3. Integrar librerías como **Headless UI** o **Radix** para componentes accesibles y dinámicos.  
 4. Usar herramientas como **Lighthouse** o **axe-core** para medir la accesibilidad.  
 5. Extender los componentes reutilizables hacia una **librería interna de UI** (por ejemplo, `@eco/components`).
-##conclusion
+   ---
+### conclusion
 Este proyecto marca el inicio de Eco Huertas, donde mezclamos tecnología y naturaleza para crear una web educativa y ecológica. En esta fase definimos la estructura, el estilo y la idea general usando TailwindCSS.
 Todavía falta avanzar, pero ya sembramos la base del proyecto — ahora solo queda seguir construyendo y dejar que esto crezca como una buena huerta

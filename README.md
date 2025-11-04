@@ -1,167 +1,204 @@
-# Fase1
-readme fase1
-Eco Huertas – Documentación del Proyecto
+## 🌿 1. Mapa de Secciones del Proyecto
+**Autor:** Oscar Torres Quintero  
+**Programa:** Tecnólogo en Análisis y Desarrollo de Software — SENA  
+**Ficha:** 3293689  
 
+**Fase:** 1 — Exploración del Proyecto EcoHuerta 
 
-1. Mapa de Secciones del Proyecto
-Sección	Descripción	Elementos principales
-Header	Barra superior con logotipo, navegación y cambio de tema	Logo, menú, botón dark/light
-Hero	Sección inicial que presenta la idea del proyecto	Imagen, título, botón CTA
-Grid de Cultivos	Muestra los tipos de cultivos	Tarjetas con imágenes y descripciones
-Seasons (Temporadas)	Cultivos según estación del año	Filtros, iconos, grilla
-Testimonials	Opiniones de usuarios	Cards con fotos y citas
-CTA	Invitación a participar del proyecto	Texto destacado y botón
-Contacto	Formulario de contacto	Inputs, validación
-Suscripción	Registro para recibir boletines	Campo email y botón enviar
-Footer	Pie de página	Enlaces secundarios y créditos
-2. Tokens de Diseño
+| Sección | Descripción | Elementos principales |
+|----------|--------------|-----------------------|
+| **Header** | Barra superior con logotipo, navegación y cambio de modo oscuro. | Logo, menú, switch dark/light. |
+| **Hero** | Presentación visual del proyecto con llamada a la acción. | Imagen de fondo, título, botón principal. |
+| **Grid de Cultivos** | Muestra los tipos de cultivos disponibles. | Tarjetas con fotos y descripciones. |
+| **Seasons (Temporadas)** | Expone los cultivos por estaciones del año. | Filtros, íconos, grillas dinámicas. |
+| **Testimonials** | Opiniones de usuarios y agricultores. | Cards con fotos, nombres y citas. |
+| **CTA (Call to Action)** | Sección motivadora para unirse a Eco Huertas. | Texto persuasivo, botón de registro. |
+| **Contacto** | Formulario para comunicación directa. | Inputs, botones, validaciones. |
+| **Suscripción** | Invitación a recibir boletines ecológicos. | Email input + botón enviar. |
+| **Footer** | Cierre del sitio con enlaces y redes. | Navegación secundaria, créditos. |
 
-Los tokens de diseño garantizan consistencia visual y experiencia uniforme.
+---
 
-Colores Base
---color-primary: #4CAF50;
---color-secondary: #A3D9A5;
---color-accent: #FFC107;
---color-bg: #FFFFFF;
---color-bg-dark: #1A1A1A;
+## 🎨 2. Inventario de Tokens
+
+Los **tokens de diseño** son variables reutilizables que mantienen coherencia visual en el proyecto.  
+Estos definen los colores, tipografías, espaciados, sombras y radios que conforman la identidad visual de **Eco Huertas**.
+
+### Paleta de Colores
+```js
+--color-primary: #4CAF50;   /* Verde natural */
+--color-secondary: #A3D9A5; /* Verde claro */
+--color-accent: #FFC107;    /* Amarillo cálido */
+--color-bg: #FFFFFF;        /* Fondo claro */
+--color-bg-dark: #1A1A1A;   /* Fondo oscuro */
 --color-text: #333333;
+```
 
-Tipografía
+### Tipografía
+```js
 --font-primary: 'Inter', sans-serif;
 --font-secondary: 'Roboto Slab', serif;
+```
 
-Espaciado y Tamaños
+### Espaciado y Tamaños
+```js
+--spacing-xs: 0.5rem;
 --spacing-sm: 1rem;
 --spacing-md: 1.5rem;
 --spacing-lg: 2rem;
 --radius-card: 1rem;
---shadow-base: 0 2px 8px rgba(0,0,0,0.1);
+--shadow-base: 0 2px 8px rgba(0, 0, 0, 0.1);
+```
 
-3. Utilidades TailwindCSS por Sección
-Header
+Estos tokens fueron integrados en `tailwind.config.js` mediante `theme.extend` para permitir una personalización coherente y modular.
 
-flex, justify-between, items-center, backdrop-blur
+---
 
-Modo oscuro: dark:bg-gray-900
+## ⚙️ 3. Utilidades de TailwindCSS por Sección
 
-Hero
+TailwindCSS permite construir interfaces mediante clases utilitarias, favoreciendo la rapidez, consistencia y mantenibilidad.  
+A continuación, se detallan las principales utilidades aplicadas a cada sección.
 
-grid place-items-center
+### Header
+- **Clases:** `flex`, `justify-between`, `items-center`, `bg-primary/80`, `backdrop-blur`.
+- **Modo oscuro:** `dark:bg-gray-900`.
+- **Reutilización:** Navbar como componente con `@apply flex items-center gap-4`.
 
-Tipografía adaptativa: text-4xl md:text-6xl font-bold
+### Hero
+- **Clases:** `grid place-items-center h-screen bg-cover bg-center`.
+- **Texto adaptativo:** `text-4xl md:text-6xl font-bold`.
+- **Interacción:** `transition hover:scale-105` para CTA.
 
-Animación de botón: hover:scale-105
+### Grid de Cultivos
+- **Diseño adaptable:** `grid grid-cols-1 md:grid-cols-3 gap-6`.
+- **Cards:** `shadow-lg rounded-2xl p-4 hover:shadow-xl transition`.
+- **Imágenes:** `object-cover rounded-xl`.
 
-Grid de Cultivos
+### Seasons
+- **Filtros:** `flex gap-2 border-b`.
+- **Estado activo:** `border-b-2 border-primary font-semibold`.
+- **Layout:** `grid grid-cols-2 md:grid-cols-4 gap-4`.
 
-grid grid-cols-1 md:grid-cols-3 gap-6
+### Testimonials
+- **Diseño:** `grid md:grid-cols-2 gap-4 p-6 rounded-xl bg-secondary/20 dark:bg-gray-800`.
+- **Animación:** `duration-300 hover:scale-105`.
 
-Cards: shadow-lg rounded-2xl p-4 hover:shadow-xl
+### CTA
+- **Estilo:** `text-center py-12 bg-accent text-white rounded-2xl shadow-md`.
+- **Efecto hover:** `hover:bg-accent/90 transition`.
 
-Seasons
+### Contacto y Suscripción
+- **Campos accesibles:** `focus:ring focus:ring-primary/50 focus:outline-none`.
+- **Diseño:** `flex flex-col gap-4 max-w-md mx-auto`.
+- **Accesibilidad:** uso de `aria-label` y `placeholder:text-gray-500`.
 
-flex gap-2 border-b
+### Footer
+- **Estructura:** `flex flex-col md:flex-row justify-between items-center py-6 border-t`.
+- **Modo oscuro:** `dark:text-gray-300`.
+- **Distribución:** `space-y-2 md:space-y-0`.
 
-Estado activo: border-primary font-semibold
+---
 
-Testimonials
+## 🌗 4. Modo Oscuro (Dark Mode)
 
-grid md:grid-cols-2 gap-4 p-6 rounded-xl
+TailwindCSS permite manejar fácilmente el modo oscuro con la propiedad `darkMode` en su configuración.  
+En **Eco Huertas**, se implementa con el modo `"class"`:
 
-CTA
+```js
+// tailwind.config.js
+module.exports = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        primary: '#4CAF50',
+        accent: '#FFC107',
+      },
+    },
+  },
+};
+```
 
-py-12 text-white rounded-2xl shadow-md
+El modo oscuro se controla mediante un **switch** en el header:
 
-Suscripción
+```js
+// toggleDarkMode.js
+const toggle = document.getElementById('darkModeToggle');
+toggle.addEventListener('click', () => {
+  document.documentElement.classList.toggle('dark');
+});
+```
 
-flex flex-col gap-4 max-w-md mx-auto
+Ejemplo de aplicación:
+```html
+<div class="bg-white dark:bg-gray-900 text-gray-800 dark:text-gray-100 transition-colors">
+  Contenido accesible en ambos modos.
+</div>
+```
 
-Accesibilidad: focus:ring focus:outline-none
+**Ventajas:**
+- Reduce la fatiga visual.
+- Mejora la experiencia del usuario.
+- Permite coherencia visual con mínima configuración adicional.
 
-Footer
+---
 
-flex justify-between items-center py-6 border-t
+## ♻️ 5. Componentes Reutilizables
 
-4. Modo Oscuro
+El uso de componentes con `@apply` en Tailwind simplifica la estructura del proyecto y promueve la coherencia.
 
-Configuración:
+### Ejemplos
 
-darkMode: "class";
-
-
-Ejemplo de activación mediante botón:
-
-document.documentElement.classList.toggle("dark");
-
-
-Beneficios:
-
-Mejora accesibilidad visual
-
-Reduce fatiga ocular
-
-Mantiene coherencia visual con bajo costo técnico
-
-5. Componentes Reutilizables (Tailwind + @apply)
-Botón
+**Button**
+```css
 .btn {
   @apply px-4 py-2 rounded-xl font-semibold bg-primary text-white hover:bg-green-600 transition;
 }
+```
 
-Tarjetas de Cultivo
+**CardCultivo**
+```css
 .card-cultivo {
   @apply bg-white dark:bg-gray-800 shadow-md rounded-2xl p-4;
 }
+```
 
-Formularios
+**InputForm**
+```css
 .input-form {
-  @apply w-full border rounded-lg p-2 focus:ring-primary;
+  @apply w-full border rounded-lg p-2 focus:border-primary focus:ring-2 focus:ring-primary/30;
 }
+```
 
+**Beneficios:**
+- Reducción de código repetitivo.
+- Facilidad de mantenimiento.
+- Mayor consistencia en todo el diseño.
 
-Ventajas:
+---
 
-Código más organizado
+## 👁️ 6. Accesibilidad Visual
 
-Reutilización y mantenimiento sencillo
+La accesibilidad es un pilar del diseño de **Eco Huertas**, buscando inclusión y buena experiencia para todos los usuarios.
 
-Estilo consistente en todo el sitio
+### Prácticas Implementadas
+- **Contraste adecuado** entre texto y fondo (`text-gray-900` sobre `bg-white`).
+- **Fuentes escalables** con unidades relativas (`rem`).
+- **Roles ARIA** en elementos interactivos.
+- **Indicadores de foco visibles:**  
+  `focus:outline-none focus:ring-2 focus:ring-accent`.
+- **Animaciones suaves** y no intrusivas (`transition-all ease-in-out`).
+- **Compatibilidad con lectores de pantalla** mediante etiquetas `aria-label` y `alt`.
 
-6. Accesibilidad
+---
 
-Prácticas aplicadas:
+## 💡 7. Propuesta de Mejora Conceptual
 
-Contraste adecuado
-
-Unidades tipográficas relativas
-
-Elementos con roles ARIA
-
-Foco visible en elementos interactivos
-
-Animaciones suaves
-
-Texto alternativo en imágenes
-
-7. Propuestas de Mejora
-
-Centralizar los tokens del proyecto
-
-Añadir modo alto contraste
-
-Integrar pruebas de accesibilidad (Lighthouse, axe)
-
-Crear librería interna de componentes @eco/ui
-
-Conclusión
-
-TailwindCSS proporciona una estructura sólida para la creación de interfaces modernas, ordenadas y escalables. A través de sus utilidades, es posible desarrollar componentes reutilizables y mantener consistencia visual en todo el proyecto. La implementación del modo oscuro, los tokens de diseño y las buenas prácticas de accesibilidad fortalecen tanto la usabilidad como la experiencia del usuario.
-
-En Eco Huertas, estas herramientas permitieron construir una interfaz clara y funcional que promueve educación ecológica y diseño responsable. Se recomienda continuar mejorando el sistema mediante la centralización de tokens, auditoría de accesibilidad y el desarrollo de una librería interna de componentes para facilitar la escalabilidad del proyecto.
-
-Datos del Proyecto
-
-Autor: Oscar Torres Quintero
-Programa: Tecnólogo en Análisis y Desarrollo de Software – SENA
-Ficha: 3293689
-Fase: 1 — Exploración del proyecto EcoHuerta
+1. **Centralizar tokens** de color, tipografía y espaciado en un archivo independiente para mantener escalabilidad.  
+2. Implementar un **modo alto contraste** adicional para usuarios con visión reducida.  
+3. Integrar librerías como **Headless UI** o **Radix** para componentes accesibles y dinámicos.  
+4. Usar herramientas como **Lighthouse** o **axe-core** para medir la accesibilidad.  
+5. Extender los componentes reutilizables hacia una **librería interna de UI** (por ejemplo, `@eco/components`).
+##conclusion
+Este proyecto marca el inicio de Eco Huertas, donde mezclamos tecnología y naturaleza para crear una web educativa y ecológica. En esta fase definimos la estructura, el estilo y la idea general usando TailwindCSS.
+Todavía falta avanzar, pero ya sembramos la base del proyecto — ahora solo queda seguir construyendo y dejar que esto crezca como una buena huerta
